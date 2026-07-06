@@ -1,0 +1,41 @@
+GameEvent = {
+    StartGame = "StartGame",
+    QuitGame = "QuitGame",
+    PauseGame = "PauseGame",
+    ResumeGame = "ResumeGame",
+    QuitToMenu = "QuitToMenu",
+    ECSGemCountChanged = "ECSGemCountChanged",
+    ECSPlayerDead = "ECSPlayerDead",
+    SyncECSStateToUI = "SyncECSStateToUI",
+    TestClick = "TestClick",
+}
+
+local Event = require("Framework.Event")
+local CommandRegistry = require("Framework.CommandRegistry")
+
+local listeners = {}
+Event.RegisterBus(listeners)
+
+function GameEvent.Add(eventName, callback)
+    Event.AddTo(listeners, eventName, callback)
+end
+
+function GameEvent.Remove(eventName, callback)
+    Event.RemoveFrom(listeners, eventName, callback)
+end
+
+function GameEvent.Clear(eventName)
+    Event.ClearFrom(listeners, eventName)
+end
+
+function GameEvent.ClearAll()
+    Event.ClearAllFrom(listeners)
+end
+
+function GameEvent.Dispatch(eventName, ...)
+    print("GameEvent.Dispatch", eventName)
+    CommandRegistry.EnsureForEvent(eventName)
+    Event.DispatchTo(listeners, eventName, ...)
+end
+
+return GameEvent

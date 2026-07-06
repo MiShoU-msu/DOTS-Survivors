@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 567805fb981de1b4383de3b3ea7f1b67, type: 3}
+  m_Name: Buff_Attack
+  m_EditorClassIdentifier: 
+  buffId: 1001
+  key: Buff_Attack
+  buffName: Attack
+  duration: 5
+  maxStack: 5
+  stackPolicy: 2
+  effects:
+  - type: 0
+    attribute: 1
+    attributeOp: 0
+    attributeValue: 5
+    pipelineId: 0
+    pipelinePatchId: 0
+    patchType: 0
+    damageStepType: 0
+    pipelineValue: 0
+    pipelinePriority: 0
+    tickInterval: 0
+    tickValue: 0
+    stateType: 0
+    triggerPoint: 0
+    triggerAction: 0
+    triggerBuffId: 0
+    listenBuffId: 0
+    triggerBuffStack: 1
+    triggerValue: 0
+    triggerChance: 0
+    triggerCooldown: 0
+  - type: 2
+    attribute: 1
+    attributeOp: 0
+    attributeValue: 5
+    pipelineId: 0
+    pipelinePatchId: 0
+    patchType: 0
+    damageStepType: 0
+    pipelineValue: 0
+    pipelinePriority: 0
+    tickInterval: 3
+    tickValue: 1
+    stateType: 0
+    triggerPoint: 0
+    triggerAction: 0
+    triggerBuffId: 0
+    listenBuffId: 0
+    triggerBuffStack: 1
+    triggerValue: 0
+    triggerChance: 0
+    triggerCooldown: 0

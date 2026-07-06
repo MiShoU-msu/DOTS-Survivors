@@ -1,0 +1,58 @@
+local Module = require("Framework.Module")
+
+local CommandRegistry = {}
+local eventToCommands = {}
+local registeredCommands = {}
+
+local function RegisterCommand(commandName)
+    if registeredCommands[commandName] then
+        return
+    end
+
+    local command = Module.Get(commandName)
+    if command and command.Register then
+        command.Register()
+        registeredCommands[commandName] = true
+        return
+    end
+
+    print(string.format("[CommandRegistry] %s has no Register()", commandName))
+end
+
+function CommandRegistry.Reset()
+    eventToCommands = {}
+    registeredCommands = {}
+end
+
+function CommandRegistry.Bind(eventName, commandName)
+    if not eventName or not commandName then
+        return
+    end
+
+    local commandList = eventToCommands[eventName]
+    if not commandList then
+        commandList = {}
+        eventToCommands[eventName] = commandList
+    end
+
+    for _, registeredName in ipairs(commandList) do
+        if registeredName == commandName then
+            return
+        end
+    end
+
+    table.insert(commandList, commandName)
+end
+
+function CommandRegistry.EnsureForEvent(eventName)
+    local commandList = eventToCommands[eventName]
+    if not commandList then
+        return
+    end
+
+    for _, commandName in ipairs(commandList) do
+        RegisterCommand(commandName)
+    end
+end
+
+return CommandRegistry

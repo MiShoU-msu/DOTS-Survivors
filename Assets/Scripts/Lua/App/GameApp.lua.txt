@@ -1,0 +1,36 @@
+local Event = require("Framework.Event")
+local GameEvent = require("Framework.GameEvent")
+local CommandRegistry = require("Framework.CommandRegistry")
+
+GameApp = {}
+
+function GameApp.Init()
+    print("[GameApp] Init Start")
+
+    Event.ClearAll()
+    CommandRegistry.Reset()
+
+    -- Preload core modules
+    require("Framework.Event")
+    require("Framework.Module")
+    require("Framework.UIEvent")
+    require("Framework.GameEvent")
+
+    -- Lazy registration: only bind event->command here.
+    CommandRegistry.Bind(GameEvent.StartGame, "Command.StartGameCommand")
+    CommandRegistry.Bind(GameEvent.QuitGame, "Command.QuitGameCommand")
+    CommandRegistry.Bind(GameEvent.PauseGame, "Command.GameCommand")
+    CommandRegistry.Bind(GameEvent.QuitToMenu, "Command.GameCommand")
+    CommandRegistry.Bind(GameEvent.ECSGemCountChanged, "Command.ECSBridgeCommand")
+    CommandRegistry.Bind(GameEvent.ECSPlayerDead, "Command.ECSBridgeCommand")
+    CommandRegistry.Bind(GameEvent.TestClick, "Command.GameCommand")
+    --CommandRegistry.Bind(GameEvent.SyncECSStateToUI, "Command.ECSBridgeCommand")
+
+    print("[GameApp] Init End")
+end
+
+function GameApp.Dispatch(eventName, ...)
+    GameEvent.Dispatch(eventName, ...)
+end
+
+return GameApp

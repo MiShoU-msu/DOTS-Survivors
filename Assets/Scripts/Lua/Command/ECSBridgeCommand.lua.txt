@@ -1,0 +1,22 @@
+local Module = require("Framework.Module")
+local GameEvent = require("Framework.GameEvent")
+
+local ECSBridgeCommand = {}
+
+local function GetGameUIPresenter()
+    return Module.Get("UI.Game.GameUIPresenter")
+end
+
+function ECSBridgeCommand.Register()
+    GameEvent.Add(GameEvent.ECSGemCountChanged, function(gemCount)
+        GetGameUIPresenter().UpdateGemsCollectedText(gemCount)
+    end)
+
+    GameEvent.Add(GameEvent.ECSPlayerDead, function()
+        GetGameUIPresenter().ShowGameOverUI()
+    end)
+end
+
+Module.Register("Command.ECSBridgeCommand", ECSBridgeCommand)
+
+return ECSBridgeCommand

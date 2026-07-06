@@ -1,0 +1,59 @@
+local UIEvent = require("Framework.UIEvent")
+local GameEvent = require("Framework.GameEvent")
+local Module = require("Framework.Module")
+
+local GameUIPresenter = {}
+local presenter = nil
+
+local function PauseGame()
+    GameEvent.Dispatch(GameEvent.PauseGame)
+end
+
+local function QuitToMenu()
+    GameEvent.Dispatch(GameEvent.QuitToMenu)
+end
+
+local function Test()
+    GameEvent.Dispatch(GameEvent.TestClick)
+end
+
+function GameUIPresenter:OnInit(_presenter)
+    presenter = _presenter
+    UIEvent.Add(UIEvent.PauseClick, PauseGame)
+
+    UIEvent.Add(UIEvent.QuitClick, QuitToMenu)
+
+    UIEvent.Add(UIEvent.TestClick, Test)
+
+    self.UpdateGemsCollectedText(0)
+end
+
+function GameUIPresenter:OnDestroy()
+    UIEvent.Remove(UIEvent.PauseClick, PauseGame)
+
+    UIEvent.Remove(UIEvent.QuitClick, QuitToMenu)
+
+    UIEvent.Remove(UIEvent.TestClick, Test)
+end
+
+function GameUIPresenter.UpdateGemsCollectedText(value)
+    if presenter then
+        presenter:UpdateGemsCollectedText(value)
+    end
+end
+
+function GameUIPresenter.ShowGameOverUI()
+    if presenter then
+        presenter:ShowGameOverUI()
+    end
+end
+
+function GameUIPresenter.SetPauseUI(active)
+    if presenter then
+        presenter:SetPausePanel(active)
+    end
+end
+
+Module.Register("UI.Game.GameUIPresenter", GameUIPresenter)
+
+return GameUIPresenter

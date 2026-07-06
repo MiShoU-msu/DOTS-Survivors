@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 567805fb981de1b4383de3b3ea7f1b67, type: 3}
+  m_Name: Buff_ExpireAttackWhenAddDisableMove
+  m_EditorClassIdentifier: 
+  buffId: 1003
+  key: Buff_ExpireAttackWhenAddDisableMove
+  buffName: ExpireAttackWhenAddDisableMove
+  duration: 999
+  maxStack: 999
+  stackPolicy: 2
+  effects:
+  - type: 0
+    attribute: 0
+    attributeOp: 0
+    attributeValue: 0
+    pipelineId: 0
+    pipelinePatchId: 0
+    patchType: 0
+    damageStepType: 0
+    pipelineValue: 0
+    pipelinePriority: 0
+    tickInterval: 0
+    tickValue: 0
+    stateType: 0
+    triggerPoint: 0
+    triggerAction: 0
+    triggerBuffId: 1002
+    listenBuffId: 1001
+    triggerBuffStack: 1
+    triggerValue: 0
+    triggerChance: 1
+    triggerCooldown: 3

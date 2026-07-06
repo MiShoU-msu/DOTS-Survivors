@@ -1,0 +1,101 @@
+local Module = require("Framework.Module")
+
+local ECSSystem = {}
+
+local function GetWorld()
+    return CS.Unity.Entities.World.DefaultGameObjectInjectionWorld
+end
+
+local function GetBridge()
+    return CS.ECSModelBridge.Instance
+end
+
+function ECSSystem.ClearEnemySharedBuffState()
+    local commandFactory = CS.ECSCommandFactory.Instance
+    local cmd = commandFactory:ClearEnemySharedBuffState()
+    GetBridge():SendCommand(cmd)
+end
+
+function ECSSystem.SetEcsEnabled(shouldEnable)
+    local world = GetWorld()
+    if not world then return end
+    local initializationSystemGroup = world:GetExistingSystemManaged(typeof(CS.Unity.Entities.InitializationSystemGroup))
+    if initializationSystemGroup then
+        initializationSystemGroup.Enabled = shouldEnable
+    end
+    local simulationSystemGroup = world:GetExistingSystemManaged(typeof(CS.Unity.Entities.SimulationSystemGroup))
+    if simulationSystemGroup then
+        simulationSystemGroup.Enabled = shouldEnable
+    end
+
+
+    -- local ECSQuery = CS.ECSQueryBridge.Instance
+    -- local sig = ECSQuery:Create()
+    -- ECSQuery:AddAll(sig, "PlayerTag", "GemCollectCount")
+    -- local player = ECSQuery:GetSingleton(sig)
+    -- if player then
+    --     local commandFactory = CS.ECSCommandFactory.Instance
+    --     local cmd = commandFactory:SetEntityPosition(player)
+    --     GetBridge():SendCommand(cmd)
+    -- end
+end
+
+function ECSSystem.ApplyBuff()
+    --print("ApplyBuff")
+    local ECSQuery = CS.ECSQueryBridge.Instance
+    local sig = ECSQuery:Create()
+    ECSQuery:AddAll(sig, "PlayerTag")
+    local player = ECSQuery:GetSingleton(sig)
+    if player ~= CS.Unity.Entities.Entity.Null then
+        local commandFactory = CS.ECSCommandFactory.Instance
+        local cmd = commandFactory:ApplyBuff(player, CS.Unity.Entities.Entity.Null, 1003)
+        GetBridge():SendCommand(cmd)
+        print("SendCommand Success")
+        cmd = commandFactory:ApplyBuff(player, CS.Unity.Entities.Entity.Null, 1001)
+        GetBridge():SendCommand(cmd)
+    end
+    -- local entities = ECSQuery:GetEntities(sig)
+    -- for i = 0, entities.Count - 1 do
+    --     local value = entities[i]
+    --     local commandFactory = CS.ECSCommandFactory.Instance
+    --     local cmd = commandFactory:ApplyBuff(value, CS.Unity.Entities.Entity.Null, 1002)
+    --     GetBridge():SendCommand(cmd)
+    -- end
+end
+
+function ECSSystem.UnlockWeapon()
+    local ECSQuery = CS.ECSQueryBridge.Instance
+    local sig = ECSQuery:Create()
+    ECSQuery:AddAll(sig, "PlayerTag")
+    local player = ECSQuery:GetSingleton(sig)
+    if player ~= CS.Unity.Entities.Entity.Null then
+        local commandFactory = CS.ECSCommandFactory.Instance
+        local cmd = commandFactory:UnlockWeapon(player, 2)
+        GetBridge():SendCommand(cmd)
+        print("SendCommand Success")
+    end
+
+    -- local commandFactory = CS.ECSCommandFactory.Instance
+    -- local cmd = commandFactory:ApplyEnemyCategoryBuff(CS.EnemyCategory.Boss, 1001)
+    -- GetBridge():SendCommand(cmd)
+    -- print("SendCommand Success")
+
+    local commandFactory = CS.ECSCommandFactory.Instance
+    local cmd = commandFactory:ApplyEnemyGlobalBuff(1001)
+    GetBridge():SendCommand(cmd)
+    print("SendCommand Success")
+
+    -- local sig2 = ECSQuery:Create()
+    -- ECSQuery:AddAll(sig2, "EnemySpawnerData")
+    -- local enemySpawner = ECSQuery:GetSingleton(sig2)
+    -- if enemySpawner ~= CS.Unity.Entities.Entity.Null then
+    --     local commandFactory = CS.ECSCommandFactory.Instance
+    --     local cmd = commandFactory:UnlockEnemy(enemySpawner, 1)
+    --     GetBridge():SendCommand(cmd)
+    --     print("SendCommand Success")
+    -- end
+end
+
+Module.Register("System.ECSSystem", ECSSystem)
+
+return ECSSystem

@@ -1,0 +1,35 @@
+UIEvent = {
+    ResumeClick = "ResumeClick",
+    QuitClick = "QuitClick",
+    PauseClick = "PauseClick",
+    StartGameClick = "StartGameClick",
+    QuitGameClick = "QuitGameClick",
+    TestClick = "TestClick",
+}
+
+local Event = require("Framework.Event")
+
+local listeners = {}
+Event.RegisterBus(listeners)
+
+function UIEvent.Dispatch(eventName, ...)
+    Event.DispatchTo(listeners, eventName, ...)
+end
+
+function UIEvent.Add(eventName, callback)
+    Event.AddTo(listeners, eventName, callback)
+end
+
+function UIEvent.Remove(eventName, callback)
+    Event.RemoveFrom(listeners, eventName, callback)
+end
+
+function UIEvent.Clear(eventName)
+    Event.ClearFrom(listeners, eventName)
+end
+
+function UIEvent.ClearAll()
+    Event.ClearAllFrom(listeners)
+end
+
+return UIEvent

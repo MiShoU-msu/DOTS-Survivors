@@ -1,0 +1,12 @@
+local Module = require("Framework.Module")
+local Unity = CS.UnityEngine
+
+local SceneSystem = {}
+
+function SceneSystem.LoadScene(index)
+    Unity.SceneManagement.SceneManager.LoadScene(index)
+end
+
+Module.Register("System.SceneSystem", SceneSystem)
+
+return SceneSystem

@@ -1,0 +1,34 @@
+local GameEvent = require("Framework.GameEvent")
+local Module = require("Framework.Module")
+
+local GameCommand = {}
+local SceneSystem = nil
+
+function GameCommand.Register()
+    local isPaused = false
+
+    GameEvent.Add(GameEvent.PauseGame, function()
+        isPaused = not isPaused
+        Module.Get("System.ECSSystem").SetEcsEnabled(not isPaused)
+        Module.Get("UI.Game.GameUIPresenter").SetPauseUI(isPaused)
+    end)
+
+    GameEvent.Add(GameEvent.QuitToMenu, function()
+        local ecsSystem = Module.Get("System.ECSSystem")
+        ecsSystem.SetEcsEnabled(true)
+        ecsSystem.ClearEnemySharedBuffState()
+
+        SceneSystem = Module.Get("System.SceneSystem")
+        SceneSystem.LoadScene(0)
+    end)
+
+    GameEvent.Add(GameEvent.TestClick, function()
+        local ecsSystem = Module.Get("System.ECSSystem")
+        --ecsSystem.ApplyBuff()
+        ecsSystem.UnlockWeapon()
+    end)
+end
+
+Module.Register("Command.GameCommand", GameCommand)
+
+return GameCommand

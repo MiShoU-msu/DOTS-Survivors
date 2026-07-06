@@ -1,0 +1,82 @@
+Event = {
+}
+local defaultListeners = {}
+local buses = { defaultListeners }
+
+local function RegisterBusInternal(bus)
+    for _, registeredBus in ipairs(buses) do
+        if registeredBus == bus then
+            return
+        end
+    end
+    table.insert(buses, bus)
+end
+
+local function ClearBus(bus)
+    for key in pairs(bus) do
+        bus[key] = nil
+    end
+end
+
+function Event.RegisterBus(listeners)
+    if listeners then
+        RegisterBusInternal(listeners)
+    end
+end
+
+function Event.AddTo(listeners, eventName, callback)
+    listeners[eventName] = listeners[eventName] or {}
+    table.insert(listeners[eventName], callback)
+end
+
+function Event.RemoveFrom(listeners, eventName, callback)
+    local list = listeners[eventName]
+    if not list then return end
+    for i = #list, 1, -1 do
+        if list[i] == callback then
+            table.remove(list, i)
+        end
+    end
+    if #list == 0 then
+        listeners[eventName] = nil
+    end
+end
+
+function Event.DispatchTo(listeners, eventName, ...)
+    local list = listeners[eventName]
+    if list then
+        for _, callback in pairs(list) do
+            callback(...)
+        end
+    end
+end
+
+function Event.ClearFrom(listeners, eventName)
+    listeners[eventName] = nil
+end
+
+function Event.ClearAllFrom(listeners)
+    ClearBus(listeners)
+end
+
+function Event.Add(eventName, callback)
+    Event.AddTo(defaultListeners, eventName, callback)
+end
+
+function Event.Remove(eventName, callback)
+    Event.RemoveFrom(defaultListeners, eventName, callback)
+end
+
+function Event.Dispatch(eventName, ...)
+    Event.DispatchTo(defaultListeners, eventName, ...)
+end
+
+function Event.Clear(eventName)
+    Event.ClearFrom(defaultListeners, eventName)
+end
+
+function Event.ClearAll()
+    Event.ClearAllFrom(defaultListeners)
+end
+
+return Event

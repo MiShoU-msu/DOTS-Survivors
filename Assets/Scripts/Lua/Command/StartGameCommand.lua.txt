@@ -1,0 +1,21 @@
+local Module = require("Framework.Module")
+local GameEvent = require("Framework.GameEvent")
+
+local SceneSystem = nil;
+local ECSSystem = nil
+
+local StartGameCommand = {}
+
+function StartGameCommand.Register()
+    GameEvent.Add(GameEvent.StartGame, function()
+        ECSSystem = Module.Get("System.ECSSystem")
+        ECSSystem.ClearEnemySharedBuffState()
+
+        SceneSystem = Module.Get("System.SceneSystem")
+        SceneSystem.LoadScene(1)
+    end)
+end
+
+Module.Register("Command.StartGameCommand", StartGameCommand)
+
+return StartGameCommand

@@ -1,0 +1,21 @@
+Module = {}
+local registry = {}
+
+function Module.Register(name, module)
+    registry[name] = module
+end
+
+function Module.Get(name)
+    local module = registry[name]
+    if not module then
+        module = require(name)
+        registry[name] = module
+    end
+    return module
+end
+
+function Module.HasModule(name)
+    return registry[name] ~= nil
+end
+
+return Module

@@ -1,0 +1,29 @@
+local UIEvent = require("Framework.UIEvent")
+local GameEvent = require("Framework.GameEvent")
+local MainMenuPresenter = {}
+
+local function StartGame()
+    GameEvent.Dispatch(GameEvent.StartGame)
+end
+
+local function QuitGame()
+    GameEvent.Dispatch(GameEvent.QuitGame)
+end
+
+function MainMenuPresenter:OnInit()
+    print("[MainMenuPresenter] Init Start")
+    UIEvent.Add(UIEvent.StartGameClick, StartGame)
+
+    UIEvent.Add(UIEvent.QuitGameClick, QuitGame)
+    print("[MainMenuPresenter] Init End")
+end
+
+function MainMenuPresenter:OnDestroy()
+    UIEvent.Remove(UIEvent.StartGameClick, StartGame)
+
+    UIEvent.Remove(UIEvent.QuitGameClick, QuitGame)
+end
+
+Module.Register("UI.MainMenu.MainMenuPresenter", MainMenuPresenter)
+
+return MainMenuPresenter

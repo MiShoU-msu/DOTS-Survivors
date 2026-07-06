@@ -1,0 +1,15 @@
+local Module = require("Framework.Module")
+local GameEvent = require("Framework.GameEvent")
+local Unity = CS.UnityEngine
+
+local QuitGameCommand = {}
+
+function QuitGameCommand.Register()
+    GameEvent.Add(GameEvent.QuitGame, function()
+        Unity.Application.Quit()
+    end)
+end
+
+Module.Register("Command.QuitGameCommand", QuitGameCommand)
+
+return QuitGameCommand

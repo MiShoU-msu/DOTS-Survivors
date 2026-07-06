@@ -1,0 +1,4 @@
+repository "SurvivorsDemo@tj_moxiao_84cb3f94_f7fe_4458_9a32_a9a2b3056597@cloud.cn"
+  path "/"
+    smartbranch "/main" changeset "50" 
+     

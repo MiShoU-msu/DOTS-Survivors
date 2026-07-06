@@ -1,0 +1,109 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Lua
+  m_EditorClassIdentifier: 
+  m_GroupName: Lua
+  m_Data:
+    m_SerializedData: []
+  m_GUID: 72d61fa11d51bcc408b8afd837c984c4
+  m_SerializeEntries:
+  - m_GUID: cb8325c9da659a74b9a3114a3862d71c
+    m_Address: Lua/App/GameApp
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Lua
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8f50f7def0aabcd40902225fc6160e7e
+    m_Address: Lua/Command/StartGameCommand
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Lua
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e2e0f6458ba148944858516d1baf19cd
+    m_Address: Lua/Command/QuitGameCommand
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Lua
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6c811595157a0a849bce52111e09ec38
+    m_Address: Lua/Framework/Module
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Lua
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b6a37b8df66dbb045982a3ad61f385f3
+    m_Address: Lua/Framework/Event
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Lua
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6c255e0e3f8f2a84e84a59fd1bac4c6f
+    m_Address: Lua/System/SceneSystem
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Lua
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b280b9f054623174a8a1fc985719980e
+    m_Address: Lua/UI/MainMenu/MainMenuPresenter
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Lua
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4d964574753aea848b4c5c72dfbe0c1e
+    m_Address: Lua/Command/GameCommand
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Lua
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d93941bf80360384bb24c313ed89aa8a
+    m_Address: Lua/Framework/GameEvent
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Lua
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1217211f505e4a347af328248086123d
+    m_Address: Lua/Framework/UIEvent
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Lua
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bf058086f4aca4a45af01901f9ff726e
+    m_Address: Lua/UI/Game/GameUIPresenter
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Lua
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a0f8d41d9d2e4b8683c8662b7be30cf9
+    m_Address: Lua/Framework/CommandRegistry
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Lua
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6793f4cf80f04a53a15f1d3b6212ddb0
+    m_Address: Lua/Command/ECSBridgeCommand
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Lua
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b93109b4715882e49b7c06deed5a90a0
+    m_Address: Lua/System/ECSSystem
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Lua
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 3b5051b2295901d41a1907b6e2a50295, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 2712ea45c277a9f4d9a7903f9604369a, type: 2}
+    - {fileID: 11400000, guid: 1bcf55e881e70f844bb127027439b779, type: 2}
